@@ -29,9 +29,9 @@ type (
 		Update(ctx context.Context, data *Post) error
 		Delete(ctx context.Context, id int64) error
 		// 收藏/评论/点赞数量增加
-		UpdateCommentNum(ctx context.Context,id int64,count int64) error
-		UpdateLikeNum(ctx context.Context,id int64,count int64) error
-		UpdateCollectNum(ctx context.Context,id int64,count int64) error
+		UpdateCommentNum(ctx context.Context, id int64, count int64) error
+		UpdateLikeNum(ctx context.Context, id int64, count int64) error
+		UpdateCollectNum(ctx context.Context, id int64, count int64) error
 		// 批量获得视频
 	}
 
@@ -107,20 +107,20 @@ func (m *defaultPostModel) tableName() string {
 	return m.table
 }
 
-func (m *defaultPostModel) UpdateCommentNum(ctx context.Context,id int64,count int64) error{
-	query := fmt.Sprintf("update %s set comment_num = comment_num + ? where id = ?",m.table)
-	_,err := m.conn.ExecCtx(ctx,query,count,id)
+func (m *defaultPostModel) UpdateCommentNum(ctx context.Context, id int64, count int64) error {
+	query := fmt.Sprintf("update %s set comment_num = comment_num + ? where id = ?", m.table)
+	_, err := m.conn.ExecCtx(ctx, query, count, id)
 	return err
 }
 
-func (m *defaultPostModel) UpdateLikeNum(ctx context.Context,id int64,count int64) error{
-	query := fmt.Sprintf("update %s set like_num = like_num + ? where id = ?",m.table)
-	_,err := m.conn.ExecCtx(ctx,query,count,id)
+func (m *defaultPostModel) UpdateLikeNum(ctx context.Context, id int64, count int64) error {
+	query := fmt.Sprintf("update %s set like_num = like_num + ? where id = ?", m.table)
+	_, err := m.conn.ExecCtx(ctx, query, count, id)
 	return err
 }
 
-func (m *defaultPostModel) UpdateCollectNum(ctx context.Context,id int64,count int64) error{
-	query := fmt.Sprintf("update %s set collect_num = collect_num + ? where id = ?",m.table)
-	_,err := m.conn.ExecCtx(ctx,query,count,id)
+func (m *defaultPostModel) UpdateCollectNum(ctx context.Context, id int64, count int64) error {
+	query := fmt.Sprintf("update %s set collect_num = collect_num + ? where id = ?", m.table)
+	_, err := m.conn.ExecCtx(ctx, query, count, id)
 	return err
 }

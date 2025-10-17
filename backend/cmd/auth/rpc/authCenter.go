@@ -3,7 +3,7 @@ package main
 import (
 	"flag"
 	"fmt"
-	"video_clip/cmd/auth/rpc/auth"
+	"video_clip/cmd/auth/rpc/authCenter"
 	"video_clip/cmd/auth/rpc/internal/config"
 	"video_clip/cmd/auth/rpc/internal/server"
 	"video_clip/cmd/auth/rpc/internal/svc"
@@ -25,7 +25,7 @@ func main() {
 	ctx := svc.NewServiceContext(c)
 
 	s := zrpc.MustNewServer(c.RpcServerConf, func(grpcServer *grpc.Server) {
-		auth.RegisterAuthServer(grpcServer, server.NewAuthServer(ctx))
+		authCenter.RegisterAuthCenterServer(grpcServer, server.NewAuthCenterServer(ctx))
 
 		if c.Mode == service.DevMode || c.Mode == service.TestMode {
 			reflection.Register(grpcServer)
